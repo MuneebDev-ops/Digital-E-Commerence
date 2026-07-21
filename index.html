@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopZone — Modern E-Commerce</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- LOADING SCREEN -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-content">
+      <div class="loader-logo">🛍️ ShopZone</div>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+      <p class="loader-text">Loading products…</p>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">🛍️ ShopZone</a>
+      <div class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="index.html#products">Products</a>
+        <a href="cart.html">Cart</a>
+      </div>
+      <div class="nav-actions">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Search products…" />
+          <span class="search-icon">🔍</span>
+        </div>
+        <a href="cart.html" class="cart-btn">
+          🛒 <span class="cart-count" id="cartCount">0</span>
+        </a>
+      </div>
+      <button class="burger" id="burger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Home</a>
+      <a href="index.html#products">Products</a>
+      <a href="cart.html">Cart</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-badge">New Arrivals 2026</span>
+      <h1>Shop the <span class="highlight">Latest</span> Trends</h1>
+      <p>Discover premium products at unbeatable prices. Free shipping on orders over $50.</p>
+      <div class="hero-btns">
+        <a href="#products" class="btn btn-primary">Shop Now →</a>
+        <a href="cart.html" class="btn btn-outline">View Cart</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="hero-img"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200&q=80" alt="Headphones" /></div>
+        <p>Premium Audio</p>
+        <span>From $29.99</span>
+      </div>
+      <div class="hero-card">
+        <div class="hero-img"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=200&q=80" alt="Sneakers" /></div>
+        <p>Footwear</p>
+        <span>From $49.99</span>
+      </div>
+      <div class="hero-card">
+        <div class="hero-img"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200&q=80" alt="Watch" /></div>
+        <p>Smart Watches</p>
+        <span>From $79.99</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="categories-section reveal">
+    <div class="container">
+      <h2 class="section-title">Shop by Category</h2>
+      <div class="categories">
+        <button class="cat-btn active" data-cat="all">All</button>
+        <button class="cat-btn" data-cat="electronics">Electronics</button>
+        <button class="cat-btn" data-cat="fashion">Fashion</button>
+        <button class="cat-btn" data-cat="accessories">Accessories</button>
+        <button class="cat-btn" data-cat="home">Home</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="products-section" id="products">
+    <div class="container">
+      <div class="products-header">
+        <h2 class="section-title">Featured Products</h2>
+        <div class="sort-box">
+          <select id="sortSelect">
+            <option value="default">Sort: Default</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="name">Name A–Z</option>
+          </select>
+        </div>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <!-- FEATURES STRIP -->
+  <section class="features-strip reveal">
+    <div class="container">
+      <div class="features-grid">
+        <div class="feature">
+          <span>🚚</span>
+          <div>
+            <h4>Free Shipping</h4>
+            <p>On orders over $50</p>
+          </div>
+        </div>
+        <div class="feature">
+          <span>🔄</span>
+          <div>
+            <h4>Easy Returns</h4>
+            <p>30-day return policy</p>
+          </div>
+        </div>
+        <div class="feature">
+          <span>🔒</span>
+          <div>
+            <h4>Secure Payment</h4>
+            <p>100% safe checkout</p>
+          </div>
+        </div>
+        <div class="feature">
+          <span>💬</span>
+          <div>
+            <h4>24/7 Support</h4>
+            <p>Always here to help</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter reveal">
+    <div class="container">
+      <h2>Stay in the Loop</h2>
+      <p>Get the latest deals and new arrivals straight to your inbox.</p>
+      <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+        <input type="email" placeholder="Enter your email address" required />
+        <button type="submit" class="btn btn-primary">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">🛍️ ShopZone</div>
+          <p>Your one-stop shop for premium products at the best prices. Built with HTML, CSS & JavaScript.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="index.html">All Products</a></li>
+            <li><a href="index.html#products">Electronics</a></li>
+            <li><a href="index.html#products">Fashion</a></li>
+            <li><a href="index.html#products">Accessories</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Help</h4>
+          <ul>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Shipping Info</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Built by</h4>
+          <ul>
+            <li><a href="../index.html">Muneeb Ur Rehman</a></li>
+            <li><a href="../projects.html">Back to Portfolio</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 ShopZone. Built by Muneeb Ur Rehman.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
